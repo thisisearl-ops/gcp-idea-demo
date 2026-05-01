@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Library</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+body {
+  font-family: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #ffffff;
+  color: #202124;
+  line-height: 1.5;
+}
+.cloud-nav {
+  align-items: center;
+  background: white;
+  border-bottom: 1px solid #e8eaed;
+  display: flex;
+  gap: 20px;
+  height: 38px;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+.cloud-nav-left,
+.cloud-nav-right,
+.cloud-logo,
+.cloud-links {
+  align-items: center;
+  display: flex;
+}
+.cloud-nav-left { gap: 24px; }
+.cloud-nav-right { gap: 6px; }
+.cloud-logo {
+  color: #5f6368;
+  font-size: 13px;
+  gap: 4px;
+  white-space: nowrap;
+}
+.google-wordmark {
+  font-weight: 500;
+  letter-spacing: -0.2px;
+}
+.google-wordmark .blue { color: #4285f4; }
+.google-wordmark .red { color: #ea4335; }
+.google-wordmark .yellow { color: #fbbc04; }
+.google-wordmark .green { color: #34a853; }
+.cloud-links {
+  gap: 28px;
+}
+.cloud-links a,
+.cloud-nav-right a {
+  color: #5f6368;
+  font-size: 12px;
+  text-decoration: none;
+}
+.cloud-links a:hover,
+.cloud-nav-right a:hover {
+  color: #1a73e8;
+}
+.avatar {
+  align-items: center;
+  background: linear-gradient(135deg, #4285f4, #34a853);
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px #dadce0;
+  border-radius: 50%;
+  color: white;
+  display: inline-flex;
+  font-size: 10px;
+  font-weight: 600;
+  height: 24px;
+  justify-content: center;
+  width: 24px;
+}
+.nav-pill {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #3c4043;
+  display: inline-flex;
+  gap: 5px;
+  line-height: 1;
+  padding: 5px 7px;
+}
+.nav-pill:hover {
+  background: #f8fafd;
+  border-color: #e8eaed;
+}
+.nav-icon-btn {
+  align-items: center;
+  border-radius: 50%;
+  color: #5f6368;
+  display: inline-flex;
+  height: 28px;
+  justify-content: center;
+  text-decoration: none;
+  width: 28px;
+}
+.nav-icon-btn:hover {
+  background: #f1f3f4;
+  color: #202124;
+}
+.console-link {
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  color: #1a73e8 !important;
+  padding: 5px 8px;
+}
+.skill-library {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 48px 28px 80px;
+}
+.library-header {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 42px;
+}
+.library-header-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.library-title {
+  display: block;
+  font-size: 42px;
+  font-weight: 400;
+  color: #202124;
+  letter-spacing: -1.2px;
+  line-height: 1.12;
+  max-width: 580px;
+}
+.library-title .title-icon {
+  display: none;
+}
+.library-title .blue-text {
+  color: #1a73e8;
+}
+.library-subtitle {
+  color: #5f6368;
+  font-size: 15px;
+  margin-top: 18px;
+  max-width: 460px;
+}
+.header-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.btn {
+  border: 1px solid #dadce0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 18px;
+  transition: all 0.15s ease-in-out;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: #1a73e8;
+  border-color: #1a73e8;
+  color: white;
+}
+.btn-primary:hover { background: #1558b0; }
+.btn-blue {
+  background: #1a73e8;
+  border-color: #1a73e8;
+  color: white;
+}
+.btn-blue:hover { background: #1558b0; }
+.btn-secondary {
+  background: white;
+  color: #1a73e8;
+}
+.btn-secondary:hover { background: #f8fbff; }
+.search-wrap {
+  max-width: 620px;
+  position: relative;
+}
+.search-input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #dadce0;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 14px;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.12);
+}
+.search-input:focus,
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.12);
+}
+.library-layout {
+  display: flex;
+  gap: 56px;
+  align-items: flex-start;
+}
+.skill-filters {
+  width: 320px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 28px;
+  background: white;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
+.filters-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5f6368;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+.filter-tabs {
+  display: flex;
+  border-bottom: 1px solid #e8eaed;
+  margin-bottom: 16px;
+}
+.filter-tab {
+  background: transparent;
+  border: none;
+  color: #5f6368;
+  cursor: pointer;
+  flex: 1;
+  font-size: 12px;
+  padding: 8px 4px;
+  transition: all 0.15s ease-in-out;
+}
+.filter-tab:hover { background: #f8fafd; }
+.filter-tab--active {
+  background: transparent;
+  border-bottom: 2px solid #1a73e8;
+  color: #1a73e8;
+  font-weight: 600;
+}
+.filter-group { display: none; }
+.filter-group.active { display: block; }
+.filter-option {
+  align-items: center;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  font-size: 14px;
+  gap: 8px;
+  padding: 8px 4px;
+}
+.filter-option:hover { background: #f6f8fa; }
+.filter-divider {
+  border-top: 1px solid #e8eaed;
+  margin: 18px 0;
+  padding-top: 18px;
+}
+.clear-filters {
+  background: none;
+  border: none;
+  color: #1a73e8;
+  cursor: pointer;
+  font-size: 13px;
+  margin-top: 12px;
+  padding: 0;
+}
+.clear-filters:hover { text-decoration: underline; }
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+.main-toolbar {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.result-count {
+  color: #5f6368;
+  font-size: 14px;
+}
+.sort-select {
+  background: white;
+  border: 1px solid #dadce0;
+  border-radius: 999px;
+  color: #3c4043;
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 22px;
+}
+.skill-card {
+  background: white;
+  border: 1px solid #e8eaed;
+  border-radius: 16px;
+  cursor: pointer;
+  min-height: 200px;
+  padding: 20px;
+  transition: all 0.15s ease-in-out;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.08);
+}
+.skill-card:hover {
+  border-color: #d2e3fc;
+  box-shadow: 0 8px 24px rgba(60, 64, 67, 0.12);
+  transform: scale(1.01);
+}
+.skill-card-header {
+  align-items: flex-start;
+  display: flex;
+  gap: 8px;
+}
+.skill-icon { font-size: 20px; line-height: 1.2; }
+.skill-card-title {
+  color: #202124;
+  display: -webkit-box;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.category-badge {
+  background: #f8fafd;
+  border-radius: 12px;
+  color: #5f6368;
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 10px;
+  padding: 4px 8px;
+  text-transform: uppercase;
+}
+.category-setup { background: #e1f5fe; }
+.category-troubleshooting { background: #ffebee; }
+.category-optimization { background: #e8f5e9; }
+.category-learning { background: #fff3e0; }
+.skill-meta {
+  color: #5f6368;
+  font-size: 12px;
+  margin-top: 14px;
+}
+.skill-highlight {
+  color: #1a7f37;
+  font-size: 13px;
+  margin-top: 12px;
+}
+.preview-btn {
+  background: white;
+  border: 1px solid #dadce0;
+  border-radius: 999px;
+  color: #1a73e8;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 12px;
+  padding: 8px 16px;
+  transition: all 0.15s ease-in-out;
+}
+.preview-btn:hover {
+  background: #f8fbff;
+  border-color: #d2e3fc;
+}
+.empty-state {
+  background: white;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  color: #57606a;
+  display: none;
+  padding: 60px 20px;
+  text-align: center;
+}
+.empty-icon { font-size: 40px; margin-bottom: 12px; }
+.empty-title {
+  color: #24292e;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.detail-view,
+.create-view {
+  background: white;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  display: none;
+  padding: 24px;
+}
+.back-btn {
+  background: none;
+  border: none;
+  color: #0969da;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 20px;
+  padding: 0;
+}
+.back-btn:hover { text-decoration: underline; }
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.detail-title-row {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.detail-title {
+  font-size: 24px;
+  font-weight: 600;
+}
+.detail-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.detail-icon-btn {
+  align-items: center;
+  background: white;
+  border: 1px solid #dadce0;
+  border-radius: 50%;
+  color: #5f6368;
+  cursor: pointer;
+  display: inline-flex;
+  height: 38px;
+  justify-content: center;
+  transition: all 0.15s ease-in-out;
+  width: 38px;
+}
+.detail-icon-btn:hover {
+  background: #f8fbff;
+  border-color: #d2e3fc;
+  color: #1a73e8;
+}
+.detail-icon-btn svg {
+  height: 18px;
+  pointer-events: none;
+  width: 18px;
+}
+.save-btn.saved {
+  background: #fff8c5;
+  border-color: #d4a72c;
+  color: #9a6700;
+}
+.detail-section {
+  border-top: 1px solid #d0d7de;
+  padding: 20px 0;
+}
+.detail-section h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.detail-section p {
+  color: #24292e;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 700px;
+}
+.check-list,
+.step-detail-list,
+.related-list {
+  list-style: none;
+}
+.check-list li,
+.related-list li {
+  font-size: 14px;
+  margin: 8px 0;
+}
+.check-list li::before {
+  color: #1a7f37;
+  content: "✓";
+  font-weight: 600;
+  margin-right: 8px;
+}
+.step-row {
+  align-items: center;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 10px;
+}
+.step-number {
+  align-items: center;
+  background: #0969da;
+  border-radius: 50%;
+  color: white;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  height: 24px;
+  justify-content: center;
+  width: 24px;
+}
+.checkpoint {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+.related-list a {
+  color: #0969da;
+  text-decoration: none;
+}
+.related-list a:hover { text-decoration: underline; }
+.form-header {
+  align-items: center;
+  border-bottom: 1px solid #d0d7de;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 2;
+}
+.form-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+.form-section {
+  border-bottom: 1px solid #d0d7de;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+}
+.form-section h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.form-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-field.full { grid-column: 1 / -1; }
+.form-field label {
+  color: #57606a;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+.form-input,
+.form-select,
+.form-textarea {
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px 12px;
+}
+.form-input,
+.form-select { height: 40px; }
+.form-textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+.radio-row {
+  display: flex;
+  gap: 16px;
+  padding-top: 6px;
+}
+.dynamic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.dynamic-item {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+.add-dashed {
+  background: white;
+  border: 1px dashed #d0d7de;
+  border-radius: 6px;
+  color: #0969da;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 8px 12px;
+}
+.remove-btn {
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: #9aa0a6;
+  cursor: pointer;
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 32px;
+  justify-content: center;
+  transition: background 0.15s ease-in-out, color 0.15s ease-in-out;
+  width: 32px;
+}
+.remove-btn:hover {
+  background: #f1f3f4;
+  color: #5f6368;
+}
+.remove-btn svg {
+  height: 16px;
+  pointer-events: none;
+  width: 16px;
+}
+.modal-backdrop {
+  align-items: center;
+  background: rgba(0,0,0,0.45);
+  display: none;
+  inset: 0;
+  justify-content: center;
+  position: fixed;
+  z-index: 20;
+}
+.modal {
+  background: white;
+  border-radius: 10px;
+  max-width: 420px;
+  padding: 20px;
+  width: calc(100% - 32px);
+}
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.share-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.share-row input {
+  flex: 1;
+  min-width: 0;
+}
+.share-chips {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 18px;
+}
+.toast {
+  background: #24292e;
+  border-radius: 6px;
+  bottom: 24px;
+  color: white;
+  display: none;
+  font-size: 14px;
+  left: 50%;
+  padding: 10px 14px;
+  position: fixed;
+  transform: translateX(-50%);
+  z-index: 30;
+}
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+.skeleton-card {
+  background: white;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  min-height: 200px;
+  overflow: hidden;
+  position: relative;
+}
+.skeleton-card::after {
+  animation: shimmer 1.2s infinite;
+  background: linear-gradient(90deg, transparent, rgba(9,105,218,0.08), transparent);
+  content: "";
+  inset: 0;
+  position: absolute;
+  transform: translateX(-100%);
+}
+@keyframes shimmer {
+  to { transform: translateX(100%); }
+}
+@media (max-width: 1200px) {
+  .library-layout { flex-direction: column; }
+  .skill-filters {
+    position: static;
+    width: 100%;
+  }
+  .skill-grid,
+  .skeleton-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 768px) {
+  .skill-library { padding: 14px; }
+  .cloud-nav {
+    align-items: center;
+    flex-direction: row;
+    gap: 8px;
+    height: auto;
+    min-height: 38px;
+    padding: 6px 10px;
+  }
+  .cloud-links {
+    display: none;
+  }
+  .cloud-nav-right {
+    gap: 2px;
+  }
+  .cloud-nav-right .nav-pill,
+  .cloud-nav-right .nav-icon-btn:not(:last-of-type) {
+    display: none;
+  }
+  .library-title {
+    font-size: 34px;
+  }
+  .library-header-top,
+  .detail-header,
+  .form-header {
+    flex-direction: column;
+  }
+  .header-actions,
+  .detail-actions {
+    width: 100%;
+  }
+  .btn { flex: 1; }
+  .skill-grid,
+  .skeleton-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .main-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+</style>
+</head>
+<body>
+<nav class="cloud-nav" aria-label="Google Cloud style navigation">
+  <div class="cloud-nav-left">
+    <div class="cloud-logo">
+      <span class="google-wordmark">
+        <span class="blue">G</span><span class="red">o</span><span class="yellow">o</span><span class="blue">g</span><span class="green">l</span><span class="red">e</span>
+      </span>
+      <span>Cloud</span>
+    </div>
+    <div class="cloud-links">
+      <a href="#" class="nav-pill">Technology areas <span aria-hidden="true">⌄</span></a>
+      <a href="#" class="nav-pill">Cross-product tools <span aria-hidden="true">⌄</span></a>
+    </div>
+  </div>
+  <div class="cloud-nav-right">
+    <a href="#" class="nav-pill">▣ Shell</a>
+    <a href="#" class="nav-icon-btn" aria-label="Theme">☀</a>
+    <a href="#" class="nav-pill">🌐 English <span aria-hidden="true">⌄</span></a>
+    <a href="#" class="console-link">▣ Console</a>
+    <a href="#" class="nav-icon-btn" aria-label="More options">⋮</a>
+    <span class="avatar">E</span>
+  </div>
+</nav>
+
+<div class="skill-library">
+  <header class="library-header">
+    <div class="library-header-top">
+      <div>
+        <div class="library-title"><span class="title-icon" aria-hidden="true">📚</span>Skill Library</div>
+        <div class="library-subtitle">Discover, create, and share guided skills that connect AI-assisted exploration with documentation-backed verification.</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary" onclick="showCreateForm()">+ Create New Skill</button>
+        <button class="btn btn-secondary" onclick="showMySkills()">My Skills <span id="mySkillsCount">0</span></button>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <input id="searchInput" class="search-input" type="search" placeholder="Search skills by name, keyword, or product..." oninput="renderSkills()">
+    </div>
+  </header>
+
+  <div class="library-layout">
+    <aside class="skill-filters">
+      <div class="filters-title">Filters</div>
+      <div class="filter-tabs">
+        <button class="filter-tab filter-tab--active" data-tab="goals" onclick="switchFilterTab('goals')">User Goals</button>
+        <button class="filter-tab" data-tab="products" onclick="switchFilterTab('products')">Products</button>
+        <button class="filter-tab" data-tab="types" onclick="switchFilterTab('types')">Type</button>
+      </div>
+      <div id="goalsFilter" class="filter-group active"></div>
+      <div id="productsFilter" class="filter-group"></div>
+      <div id="typesFilter" class="filter-group"></div>
+      <div class="filter-divider">
+        <div class="filters-title">Difficulty</div>
+        <label class="filter-option"><input type="radio" name="difficulty" value="All Levels" checked onchange="renderSkills()"> All Levels</label>
+        <label class="filter-option"><input type="radio" name="difficulty" value="Beginner" onchange="renderSkills()"> Beginner</label>
+        <label class="filter-option"><input type="radio" name="difficulty" value="Intermediate" onchange="renderSkills()"> Intermediate</label>
+        <label class="filter-option"><input type="radio" name="difficulty" value="Advanced" onchange="renderSkills()"> Advanced</label>
+      </div>
+      <button class="clear-filters" onclick="clearFilters()">Clear all filters</button>
+    </aside>
+
+    <main class="main-content">
+      <section id="libraryView">
+        <div class="main-toolbar">
+          <div class="result-count" id="resultCount">Loading skills...</div>
+          <select class="sort-select" id="sortSelect" onchange="renderSkills()">
+            <option value="recommended">Recommended</option>
+            <option value="time">Shortest time</option>
+            <option value="steps">Fewest steps</option>
+            <option value="difficulty">Difficulty</option>
+          </select>
+        </div>
+        <div id="skeletonGrid" class="skeleton-grid">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+        <div id="skillGrid" class="skill-grid" style="display:none;"></div>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">🔍</div>
+          <div class="empty-title">No skills found</div>
+          <div>Try adjusting your filters or search term</div>
+        </div>
+      </section>
+
+      <section id="detailView" class="detail-view"></section>
+      <section id="createView" class="create-view">
+        <div class="form-header">
+          <div class="form-title">Create New Skill</div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" onclick="showLibrary()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveSkillForm()">Save Skill</button>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3>Basic Information</h3>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="skillName">Skill Name*</label>
+              <input id="skillName" class="form-input" placeholder="Example: Fix deployment failure">
+            </div>
+            <div class="form-field">
+              <label for="skillCategory">Category*</label>
+              <select id="skillCategory" class="form-select">
+                <option>Setup & Configuration</option>
+                <option>Troubleshooting</option>
+                <option>Optimization & Best Practices</option>
+                <option>Learning & Exploration</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="skillProduct">Product/Service</label>
+              <select id="skillProduct" class="form-select">
+                <option>Cloud Run</option>
+                <option>Vertex AI / Gemini Enterprise</option>
+                <option>BigQuery</option>
+                <option>Cloud Storage</option>
+                <option>IAM & Security</option>
+                <option>Cloud Functions</option>
+                <option>Cloud Build</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="skillTime">Estimated Time (minutes)</label>
+              <input id="skillTime" class="form-input" type="number" min="1" value="10">
+            </div>
+            <div class="form-field full">
+              <label>Difficulty</label>
+              <div class="radio-row">
+                <label><input type="radio" name="formDifficulty" value="Beginner" checked> Beginner</label>
+                <label><input type="radio" name="formDifficulty" value="Intermediate"> Intermediate</label>
+                <label><input type="radio" name="formDifficulty" value="Advanced"> Advanced</label>
+              </div>
+            </div>
+            <div class="form-field full">
+              <label for="skillDescription">Short Description</label>
+              <textarea id="skillDescription" class="form-textarea" placeholder="Describe what this skill helps users accomplish"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3>Prerequisites</h3>
+          <button class="add-dashed" onclick="addDynamicItem('prereqList', 'Prerequisite')">+ Add prerequisite</button>
+          <div id="prereqList" class="dynamic-list"></div>
+        </div>
+        <div class="form-section">
+          <h3>Steps</h3>
+          <button class="add-dashed" onclick="addDynamicItem('stepListForm', 'Step title')">+ Add step</button>
+          <div id="stepListForm" class="dynamic-list"></div>
+        </div>
+        <div class="form-section">
+          <h3>Verification Checkpoints</h3>
+          <button class="add-dashed" onclick="addDynamicItem('checkpointList', 'Checkpoint')">+ Add checkpoint</button>
+          <div id="checkpointList" class="dynamic-list"></div>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary" onclick="showLibrary()">Cancel</button>
+          <button class="btn btn-primary" onclick="saveSkillForm()">Save Skill</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div id="shareModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-title">Share this skill</div>
+    <div class="share-row">
+      <input id="shareInput" class="form-input" readonly>
+      <button class="btn btn-blue" onclick="copyShareLink()">Copy</button>
+    </div>
+    <div>Or share via:</div>
+    <div class="share-chips">
+      <button class="btn btn-secondary">Email</button>
+      <button class="btn btn-secondary">Slack</button>
+      <button class="btn btn-secondary">Teams</button>
+    </div>
+    <button class="btn btn-secondary" onclick="closeShareModal()">Close</button>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const skills = [
+  {
+    id: 'fix-403-forbidden-access',
+    title: 'Fix 403 Forbidden Access',
+    icon: '🔧',
+    category: 'Troubleshooting',
+    goal: 'Troubleshooting & Debugging',
+    products: ['Vertex AI / Gemini Enterprise', 'IAM & Security'],
+    type: 'Quick Fix',
+    difficulty: 'Beginner',
+    steps: 4,
+    time: 5,
+    highlight: 'Auto-detected',
+    description: 'Diagnose and resolve permission errors for Gemini Enterprise endpoint calls',
+    prerequisites: ['Owner or IAM Admin role', 'Cloud Shell or gcloud CLI available', 'test_endpoint.py script created'],
+    stepTitles: ['Identify caller identity', 'Check current IAM roles', 'Grant Vertex AI User role', 'Verify access'],
+    checkpoints: ['gcloud config shows correct account', 'IAM policy includes aiplatform.user role', 'test_endpoint.py returns success']
+  },
+  {
+    id: 'deploy-web-app-cloud-run',
+    title: 'Deploy Web App to Cloud Run',
+    icon: '🚀',
+    category: 'Setup & Configuration',
+    goal: 'Setup & Configuration',
+    products: ['Cloud Run'],
+    type: 'Tutorial',
+    difficulty: 'Beginner',
+    steps: 6,
+    time: 15,
+    highlight: 'Zero-config deployment',
+    description: 'Deploy containerized applications with automatic scaling and HTTPS',
+    prerequisites: ['Container image available', 'Cloud Run API enabled'],
+    stepTitles: ['Choose source', 'Build container', 'Configure service', 'Deploy revision', 'Verify HTTPS', 'Monitor logs'],
+    checkpoints: ['Service URL responds', 'Latest revision is serving traffic']
+  },
+  {
+    id: 'optimize-bigquery-query-performance',
+    title: 'Optimize BigQuery Query Performance',
+    icon: '⚡',
+    category: 'Optimization & Best Practices',
+    goal: 'Optimization & Best Practices',
+    products: ['BigQuery'],
+    type: 'Deep Dive',
+    difficulty: 'Advanced',
+    steps: 8,
+    time: 30,
+    highlight: 'Cost reduction strategies',
+    description: 'Analyze and improve query efficiency to reduce costs and runtime',
+    prerequisites: ['BigQuery job history access', 'Sample query available'],
+    stepTitles: ['Inspect query plan', 'Check scanned bytes', 'Review joins', 'Apply partition filters', 'Use clustering', 'Materialize repeated work', 'Validate runtime', 'Compare cost'],
+    checkpoints: ['Bytes processed reduced', 'Runtime improved']
+  },
+  {
+    id: 'vertex-ai-model-monitoring',
+    title: 'Set Up Vertex AI Model Monitoring',
+    icon: '📊',
+    category: 'Setup & Configuration',
+    goal: 'Setup & Configuration',
+    products: ['Vertex AI / Gemini Enterprise'],
+    type: 'Tutorial',
+    difficulty: 'Intermediate',
+    steps: 7,
+    time: 20,
+    highlight: 'Real-time alerts',
+    description: 'Configure monitoring and alerting for deployed ML models',
+    prerequisites: ['Vertex AI endpoint deployed', 'Monitoring permissions available'],
+    stepTitles: ['Select endpoint', 'Define baseline', 'Configure metrics', 'Set thresholds', 'Create alert policy', 'Test drift event', 'Review dashboard'],
+    checkpoints: ['Monitoring job active', 'Alert policy created']
+  },
+  {
+    id: 'troubleshoot-cloud-build-failures',
+    title: 'Troubleshoot Cloud Build Failures',
+    icon: '🔍',
+    category: 'Troubleshooting',
+    goal: 'Troubleshooting & Debugging',
+    products: ['Cloud Build'],
+    type: 'Quick Fix',
+    difficulty: 'Beginner',
+    steps: 5,
+    time: 10,
+    highlight: 'Common fixes included',
+    description: 'Diagnose and resolve common Cloud Build pipeline errors',
+    prerequisites: ['Cloud Build logs access', 'Build ID or trigger name available'],
+    stepTitles: ['Open failed build', 'Inspect logs', 'Check substitutions', 'Validate permissions', 'Re-run build'],
+    checkpoints: ['Root cause identified', 'Build succeeds after fix']
+  },
+  {
+    id: 'configure-iam-custom-roles',
+    title: 'Configure IAM Custom Roles',
+    icon: '🔐',
+    category: 'Setup & Configuration',
+    goal: 'Setup & Configuration',
+    products: ['IAM & Security'],
+    type: 'Deep Dive',
+    difficulty: 'Advanced',
+    steps: 9,
+    time: 25,
+    highlight: 'Least privilege best practices',
+    description: 'Create fine-grained custom IAM roles for specific use cases',
+    prerequisites: ['IAM Admin role', 'Permission list drafted'],
+    stepTitles: ['Define use case', 'List permissions', 'Create role draft', 'Validate support level', 'Assign test principal', 'Run access tests', 'Remove broad roles', 'Document ownership', 'Review periodically'],
+    checkpoints: ['Custom role created', 'Principal has only required permissions']
+  }
+];
+
+const filterData = {
+  goals: ['Setup & Configuration', 'Troubleshooting & Debugging', 'Optimization & Best Practices', 'Learning & Exploration'],
+  products: ['Cloud Run', 'Vertex AI / Gemini Enterprise', 'BigQuery', 'Cloud Storage', 'IAM & Security', 'Cloud Functions', 'Cloud Build', 'All Products'],
+  types: ['Quick Fix', 'Deep Dive', 'Tutorial', 'Reference']
+};
+let savedSkills = new Set(JSON.parse(localStorage.getItem('savedSkills') || '[]'));
+let currentSkillId = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+  buildFilters();
+  updateMySkillsCount();
+  addDynamicItem('prereqList', 'Prerequisite');
+  addDynamicItem('stepListForm', 'Step title');
+  addDynamicItem('checkpointList', 'Checkpoint');
+  setTimeout(() => {
+    document.getElementById('skeletonGrid').style.display = 'none';
+    document.getElementById('skillGrid').style.display = 'grid';
+    renderSkills();
+  }, 450);
+});
+
+function buildFilters() {
+  Object.entries(filterData).forEach(([key, values]) => {
+    const container = document.getElementById(key + 'Filter');
+    container.innerHTML = values.map(value => `
+      <label class="filter-option">
+        <input type="checkbox" value="${value}" data-filter="${key}" onchange="renderSkills()"> ${value}
+      </label>
+    `).join('');
+  });
+}
+
+function switchFilterTab(tab) {
+  document.querySelectorAll('.filter-tab').forEach(button => {
+    button.classList.toggle('filter-tab--active', button.dataset.tab === tab);
+  });
+  document.querySelectorAll('.filter-group').forEach(group => group.classList.remove('active'));
+  document.getElementById(tab + 'Filter').classList.add('active');
+}
+
+function getCheckedValues(filterName) {
+  return [...document.querySelectorAll(`[data-filter="${filterName}"]:checked`)].map(input => input.value);
+}
+
+function getFilteredSkills() {
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+  const goals = getCheckedValues('goals');
+  const products = getCheckedValues('products');
+  const types = getCheckedValues('types');
+  const difficulty = document.querySelector('input[name="difficulty"]:checked').value;
+  let result = skills.filter(skill => {
+    const searchable = [skill.title, skill.category, skill.type, skill.difficulty, skill.description, ...skill.products].join(' ').toLowerCase();
+    const matchesSearch = !query || searchable.includes(query);
+    const matchesGoal = goals.length === 0 || goals.includes(skill.goal);
+    const matchesProduct = products.length === 0 || products.includes('All Products') || skill.products.some(product => products.includes(product));
+    const matchesType = types.length === 0 || types.includes(skill.type);
+    const matchesDifficulty = difficulty === 'All Levels' || skill.difficulty === difficulty;
+    return matchesSearch && matchesGoal && matchesProduct && matchesType && matchesDifficulty;
+  });
+  const sort = document.getElementById('sortSelect').value;
+  if (sort === 'time') result.sort((a, b) => a.time - b.time);
+  if (sort === 'steps') result.sort((a, b) => a.steps - b.steps);
+  if (sort === 'difficulty') {
+    const order = { Beginner: 1, Intermediate: 2, Advanced: 3 };
+    result.sort((a, b) => order[a.difficulty] - order[b.difficulty]);
+  }
+  return result;
+}
+
+function renderSkills() {
+  const grid = document.getElementById('skillGrid');
+  const empty = document.getElementById('emptyState');
+  const result = getFilteredSkills();
+  document.getElementById('resultCount').textContent = `${result.length} skill${result.length === 1 ? '' : 's'} found`;
+  grid.style.opacity = '0';
+  setTimeout(() => {
+    grid.innerHTML = result.map(skill => `
+      <article class="skill-card skill-card--minimal" onclick="viewSkillDetail('${skill.id}')">
+        <div class="skill-card-header">
+          <div class="skill-card-title">${skill.title}</div>
+        </div>
+        <div class="category-badge ${categoryClass(skill.category)}">${skill.category}</div>
+        <div class="skill-meta">${skill.steps} steps · ${skill.time} min · ${skill.difficulty}</div>
+        <div class="skill-highlight">✓ ${skill.highlight}</div>
+        <button class="preview-btn" onclick="event.stopPropagation(); viewSkillDetail('${skill.id}')">Preview</button>
+      </article>
+    `).join('');
+    empty.style.display = result.length ? 'none' : 'block';
+    grid.style.display = result.length ? 'grid' : 'none';
+    grid.style.opacity = '1';
+  }, 120);
+}
+
+function categoryClass(category) {
+  if (category.startsWith('Setup')) return 'category-setup';
+  if (category === 'Troubleshooting') return 'category-troubleshooting';
+  if (category.startsWith('Optimization')) return 'category-optimization';
+  return 'category-learning';
+}
+
+function clearFilters() {
+  document.querySelectorAll('.skill-filters input[type="checkbox"]').forEach(input => input.checked = false);
+  document.querySelector('input[name="difficulty"][value="All Levels"]').checked = true;
+  document.getElementById('searchInput').value = '';
+  renderSkills();
+}
+
+function showLibrary() {
+  document.getElementById('libraryView').style.display = 'block';
+  document.getElementById('detailView').style.display = 'none';
+  document.getElementById('createView').style.display = 'none';
+  document.querySelector('.skill-filters').style.display = 'block';
+  history.replaceState(null, '', './');
+}
+
+function viewSkillDetail(skillId) {
+  const skill = skills.find(item => item.id === skillId);
+  if (!skill) return;
+  currentSkillId = skillId;
+  document.getElementById('libraryView').style.display = 'none';
+  document.getElementById('createView').style.display = 'none';
+  document.querySelector('.skill-filters').style.display = 'none';
+  const detail = document.getElementById('detailView');
+  detail.style.display = 'block';
+  detail.innerHTML = `
+    <button class="back-btn" onclick="showLibrary()">← Back to Library</button>
+    <div class="detail-header">
+      <div>
+        <div class="detail-title-row">
+          <span class="skill-icon">${skill.icon}</span>
+          <div class="detail-title">${skill.title}</div>
+        </div>
+        <div class="skill-meta">${skill.category} · ${skill.steps} steps · ${skill.time} min · ${skill.difficulty}</div>
+      </div>
+      <div class="detail-actions">
+        <button class="detail-icon-btn save-btn ${savedSkills.has(skill.id) ? 'saved' : ''}" onclick="toggleSaveState('${skill.id}')" aria-label="${savedSkills.has(skill.id) ? 'Remove from My Skills' : 'Save to My Skills'}" title="${savedSkills.has(skill.id) ? 'Saved' : 'Save'}">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="${savedSkills.has(skill.id) ? 'M12 2.5 15.1 8.8l6.9 1-5 4.9 1.2 6.8L12 18.3 5.8 21.5 7 14.7l-5-4.9 6.9-1L12 2.5Z' : 'm12 5.17 2.01 4.07.47.95 1.05.15 4.49.65-3.25 3.17-.76.74.18 1.04.77 4.47-4.02-2.11-.94-.5-.94.5-4.02 2.11.77-4.47.18-1.04-.76-.74-3.25-3.17 4.49-.65 1.05-.15.47-.95L12 5.17Zm0-4.5L8.69 7.38 1.29 8.46l5.35 5.22-1.26 7.37L12 17.57l6.62 3.48-1.26-7.37 5.35-5.22-7.4-1.08L12 .67Z'}"></path>
+          </svg>
+        </button>
+        <button class="detail-icon-btn" onclick="shareSkill('${skill.id}')" aria-label="Share skill" title="Share">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3.9 12a5 5 0 0 1 5-5h3v2h-3a3 3 0 0 0 0 6h3v2h-3a5 5 0 0 1-5-5Zm6.1 1h4v-2h-4v2Zm2-6h3a5 5 0 0 1 0 10h-3v-2h3a3 3 0 0 0 0-6h-3V7Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="detail-section">
+      <h3>Overview</h3>
+      <p>${skill.description}. This skill turns common product context into verified documentation-backed steps.</p>
+    </div>
+    <div class="detail-section">
+      <h3>Prerequisites</h3>
+      <ul class="check-list">${skill.prerequisites.map(item => `<li>${item}</li>`).join('')}</ul>
+    </div>
+    <div class="detail-section">
+      <h3>Steps</h3>
+      <ul class="step-detail-list">${skill.stepTitles.map((step, index) => `<li class="step-row"><span class="step-number">${index + 1}</span>${step}</li>`).join('')}</ul>
+    </div>
+    <div class="detail-section">
+      <h3>Verification Checkpoints</h3>
+      ${skill.checkpoints.map((item, index) => `<label class="checkpoint"><input type="checkbox" data-checkpoint="${skill.id}-${index}" onchange="saveCheckpointState(this)"> ${item}</label>`).join('')}
+    </div>
+    <div class="detail-section">
+      <h3>Related Documentation</h3>
+      <ul class="related-list">
+        <li><a href="#">→ IAM Permissions for Gemini Enterprise</a></li>
+        <li><a href="#">→ Access Control Overview</a></li>
+      </ul>
+    </div>
+    <div class="detail-section">
+      <button class="btn btn-primary" onclick="executeSkill()">Use this skill</button>
+      <button class="btn btn-secondary">View related docs</button>
+    </div>
+  `;
+  restoreCheckpointState();
+  history.replaceState(null, '', `#skills/${skill.id}`);
+}
+
+function toggleSaveState(skillId) {
+  if (savedSkills.has(skillId)) {
+    savedSkills.delete(skillId);
+    showToast('Removed from My Skills');
+  } else {
+    savedSkills.add(skillId);
+    showToast('Saved to My Skills');
+  }
+  localStorage.setItem('savedSkills', JSON.stringify([...savedSkills]));
+  updateMySkillsCount();
+  viewSkillDetail(skillId);
+}
+
+function updateMySkillsCount() {
+  document.getElementById('mySkillsCount').textContent = savedSkills.size;
+}
+
+function showMySkills() {
+  clearFilters();
+  const grid = document.getElementById('skillGrid');
+  const saved = skills.filter(skill => savedSkills.has(skill.id));
+  document.getElementById('resultCount').textContent = `${saved.length} saved skill${saved.length === 1 ? '' : 's'}`;
+  grid.innerHTML = saved.map(skill => `
+    <article class="skill-card skill-card--minimal" onclick="viewSkillDetail('${skill.id}')">
+      <div class="skill-card-header"><div class="skill-card-title">${skill.title}</div></div>
+      <div class="category-badge ${categoryClass(skill.category)}">${skill.category}</div>
+      <div class="skill-meta">${skill.steps} steps · ${skill.time} min · ${skill.difficulty}</div>
+      <div class="skill-highlight">★ Saved</div>
+      <button class="preview-btn">Preview</button>
+    </article>
+  `).join('');
+  document.getElementById('emptyState').style.display = saved.length ? 'none' : 'block';
+  grid.style.display = saved.length ? 'grid' : 'none';
+}
+
+function shareSkill(skillId) {
+  const link = `${location.origin}${location.pathname}#skills/${skillId}`;
+  document.getElementById('shareInput').value = link;
+  document.getElementById('shareModal').style.display = 'flex';
+}
+
+function closeShareModal() {
+  document.getElementById('shareModal').style.display = 'none';
+}
+
+function copyShareLink() {
+  navigator.clipboard?.writeText(document.getElementById('shareInput').value);
+  showToast('Link copied to clipboard');
+}
+
+function showCreateForm() {
+  document.getElementById('libraryView').style.display = 'none';
+  document.getElementById('detailView').style.display = 'none';
+  document.getElementById('createView').style.display = 'block';
+  document.querySelector('.skill-filters').style.display = 'none';
+}
+
+function addDynamicItem(listId, placeholder) {
+  const list = document.getElementById(listId);
+  const item = document.createElement('div');
+  item.className = 'dynamic-item';
+  item.innerHTML = `<input class="form-input" placeholder="${placeholder}" style="flex:1;"><button class="remove-btn" onclick="this.parentElement.remove()" aria-label="Delete item" title="Delete item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3h6a1 1 0 0 1 1 1v1h4v2h-1.1l-.86 12.04A3 3 0 0 1 15.05 22h-6.1a3 3 0 0 1-2.99-2.96L5.1 7H4V5h4V4a1 1 0 0 1 1-1Zm1 2h4V4h-4v1ZM7.1 7l.85 11.9a1 1 0 0 0 1 .93h6.1a1 1 0 0 0 1-.93L16.9 7H7.1ZM10 9h2v8h-2V9Zm4 0h2v8h-2V9Z"></path></svg></button>`;
+  list.appendChild(item);
+}
+
+function saveSkillForm() {
+  const name = document.getElementById('skillName').value.trim();
+  if (!name) {
+    showToast('Skill Name is required');
+    return;
+  }
+  showToast('Skill saved');
+  showLibrary();
+}
+
+function saveCheckpointState(input) {
+  localStorage.setItem(input.dataset.checkpoint, String(input.checked));
+}
+
+function restoreCheckpointState() {
+  document.querySelectorAll('[data-checkpoint]').forEach(input => {
+    input.checked = localStorage.getItem(input.dataset.checkpoint) === 'true';
+  });
+}
+
+function executeSkill() {
+  showToast('Preparing skill execution...');
+  setTimeout(() => alert('Skill execution prototype starts here.'), 500);
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.style.display = 'block';
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => {
+    toast.style.display = 'none';
+  }, 2200);
+}
+</script>
+</body>
+</html>

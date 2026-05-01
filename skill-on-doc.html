@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentation Skills - Fix 403 Forbidden Access (Updated)</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { 
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #f8f9fa;
+  padding: 20px;
+  line-height: 1.5;
+}
+
+.container { max-width: 1200px; margin: 0 auto; display: flex; gap: 20px; }
+.left-panel { flex: 1; min-width: 0; }
+.right-panel { width: 280px; flex-shrink: 0; position: sticky; top: 20px; height: fit-content; }
+
+/* Header */
+.doc-header {
+  background: transparent;
+  margin-bottom: 24px;
+}
+.doc-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+.doc-header-main {
+  min-width: 0;
+}
+.doc-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  color: #5f6368;
+  margin-bottom: 22px;
+}
+.breadcrumb-separator {
+  color: #80868b;
+  font-size: 20px;
+  line-height: 1;
+}
+.doc-title {
+  font-size: 40px;
+  font-weight: 500;
+  color: #202124;
+  letter-spacing: -0.5px;
+  line-height: 1.18;
+}
+.doc-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 28px;
+  flex-shrink: 0;
+}
+.helpful-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  color: #202124;
+  white-space: nowrap;
+}
+.helpful-icons {
+  display: flex;
+  gap: 12px;
+  color: #5f6368;
+}
+.helpful-icons svg {
+  width: 20px;
+  height: 20px;
+}
+.feedback-btn {
+  background: white;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  color: #1a73e8;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 28px;
+}
+.feedback-btn:hover {
+  background: #f8fbff;
+  border-color: #c7d7f5;
+}
+.doc-action-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.doc-action-group {
+  display: inline-flex;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: white;
+}
+.doc-icon-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: white;
+  color: #5f6368;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.doc-icon-btn + .doc-icon-btn {
+  border-left: 1px solid #dadce0;
+}
+.doc-icon-btn:hover {
+  background: #f8f9fa;
+}
+.doc-icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Context Banner */
+.context-banner {
+  background: #ddf4ff;
+  border: 1px solid #54aeff;
+  border-left: 3px solid #0969da;
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.context-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #0969da;
+}
+.context-text {
+  font-size: 14px;
+  color: #24292e;
+  flex: 1;
+}
+.context-text strong { font-weight: 500; }
+
+/* Skill Card */
+.skill-card {
+  background: white;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(84, 174, 255, 0.22);
+  transition: box-shadow 0.2s;
+}
+.skill-card:hover { box-shadow: 0 10px 34px rgba(84, 174, 255, 0.32); }
+
+.skill-header {
+  padding: 0 20px 18px;
+  border-bottom: 1px solid #d0d7de;
+  background: #f6f8fa;
+}
+.skill-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(90deg, #ddf4ff 0%, #f6fbff 100%);
+  border-bottom: 1px solid #b6e3ff;
+  margin: 0 -20px 16px;
+  padding: 10px 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #0969da;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.skill-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #24292e;
+  margin-bottom: 6px;
+}
+.skill-subtitle {
+  font-size: 13px;
+  color: #586069;
+  line-height: 1.5;
+}
+
+.skill-body {
+  padding: 20px;
+}
+
+.skill-section {
+  margin-bottom: 20px;
+}
+.skill-section:last-child { margin-bottom: 0; }
+
+.section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #57606a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.prereq-list {
+  list-style: none;
+  padding: 0;
+}
+.prereq-item {
+  padding: 8px 0;
+  font-size: 14px;
+  color: #24292e;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.prereq-item::before {
+  content: "✓";
+  color: #1a7f37;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Editable Steps */
+.steps-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.step-list {
+  list-style: none;
+  padding: 0;
+}
+.step-item {
+  padding: 10px 12px;
+  background: #f6f8fa;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  padding-right: 52px;
+}
+.step-item:hover {
+  background: #ddf4ff;
+  border-color: #54aeff;
+}
+.step-item.selected {
+  background: #ddf4ff;
+  border-color: #0969da;
+  box-shadow: 0 0 0 2px rgba(9, 105, 218, 0.1);
+}
+
+.step-drag-handle {
+  width: 16px;
+  height: 16px;
+  cursor: grab;
+  opacity: 1;
+  transition: opacity 0.15s;
+  color: #57606a;
+}
+.step-drag-handle:active {
+  cursor: grabbing;
+}
+
+.step-content {
+  flex: 1;
+}
+.step-num {
+  font-weight: 600;
+  color: #0969da;
+  margin-right: 6px;
+}
+
+.step-actions {
+  position: absolute;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+}
+.step-action-btn {
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.step-action-btn:hover {
+  background: transparent;
+  color: #8c959f;
+}
+.step-action-btn.delete {
+  color: #afb8c1;
+}
+.step-action-btn svg {
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.add-step-btn {
+  width: 100%;
+  padding: 8px;
+  background: white;
+  border: 1px dashed #d0d7de;
+  border-radius: 6px;
+  color: #0969da;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  display: block;
+  margin-top: 6px;
+}
+.add-step-btn:hover {
+  background: #f6f8fa;
+  border-color: #0969da;
+}
+
+.skill-md-preview {
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #24292e;
+}
+.skill-md-preview ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+.skill-md-preview li {
+  margin: 4px 0;
+}
+.skill-md-preview code {
+  background: white;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12px;
+}
+
+/* Audit Section Styles */
+.audit-section {
+  background: #fff8c5;
+  border: 1px solid #d4a72c;
+  border-left: 3px solid #d4a72c;
+  border-radius: 6px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.audit-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.audit-toggle-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+
+.audit-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.audit-chevron {
+  width: 16px;
+  height: 16px;
+  color: #9a6700;
+  transition: transform 0.15s ease;
+}
+
+.audit-section.collapsed .audit-header {
+  margin-bottom: 0;
+}
+
+.audit-section.collapsed .audit-content {
+  display: none;
+}
+
+.audit-section.collapsed .audit-chevron {
+  transform: rotate(-90deg);
+}
+
+.audit-icon {
+  width: 18px;
+  height: 18px;
+  color: #9a6700;
+}
+
+.audit-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #24292e;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.audit-description {
+  font-size: 13px;
+  color: #57606a;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.audit-params {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.param-item {
+  background: white;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 10px 12px;
+  transition: border-color 0.15s;
+}
+
+.param-item:hover {
+  border-color: #0969da;
+}
+
+.param-item.editing {
+  border-color: #0969da;
+  box-shadow: 0 0 0 2px rgba(9, 105, 218, 0.1);
+}
+
+.param-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.param-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #57606a;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.param-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #1a7f37;
+}
+
+.param-status-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.param-edit-btn {
+  background: none;
+  border: none;
+  color: #0969da;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.param-edit-btn:hover {
+  color: #0550ae;
+}
+
+.param-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.param-value {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 13px;
+  color: #24292e;
+  flex: 1;
+  padding: 6px 8px;
+  background: #f6f8fa;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+}
+
+.param-value.editable {
+  background: white;
+  border-color: #0969da;
+  outline: none;
+}
+
+.param-value.editable:focus {
+  box-shadow: 0 0 0 2px rgba(9, 105, 218, 0.1);
+}
+
+.param-actions {
+  display: none;
+  gap: 6px;
+}
+
+.param-item.editing .param-actions {
+  display: flex;
+}
+
+.param-action-btn {
+  background: white;
+  border: 1px solid #d0d7de;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-weight: 500;
+}
+
+.param-action-btn:hover {
+  background: #f6f8fa;
+}
+
+.param-action-btn.save {
+  background: #2da44e;
+  color: white;
+  border-color: #2da44e;
+}
+
+.param-action-btn.save:hover {
+  background: #2c974b;
+}
+
+.param-action-btn.cancel {
+  color: #57606a;
+}
+
+.audit-help {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #d4a72c;
+  font-size: 12px;
+  color: #57606a;
+  line-height: 1.5;
+}
+
+.audit-help-icon {
+  width: 14px;
+  height: 14px;
+  display: inline;
+  vertical-align: text-bottom;
+  margin-right: 4px;
+  color: #9a6700;
+}
+
+.skill-footer {
+  padding: 16px 20px;
+  background: #f6f8fa;
+  border-top: 1px solid #d0d7de;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.browse-link {
+  font-size: 13px;
+  color: #0969da;
+  text-decoration: none;
+  cursor: pointer;
+}
+.browse-link:hover {
+  text-decoration: underline;
+}
+
+.use-skill-action {
+  display: inline-flex;
+  align-items: stretch;
+}
+.use-skill-btn,
+.use-skill-arrow-btn {
+  background: #0969da;
+  color: white;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.use-skill-btn {
+  border-radius: 6px 0 0 6px;
+  padding: 10px 18px;
+}
+.use-skill-arrow-btn {
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 0 6px 6px 0;
+  padding: 10px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.use-skill-arrow-btn svg {
+  width: 14px;
+  height: 14px;
+}
+.use-skill-btn:hover,
+.use-skill-arrow-btn:hover {
+  background: #0550ae;
+}
+.use-skill-btn:active,
+.use-skill-arrow-btn:active {
+  background: #033d8b;
+}
+
+/* Right Panel - Step Navigator */
+.step-navigator {
+  background: white;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  visibility: hidden;
+}
+.step-navigator.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+}
+.nav-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #24292e;
+  margin-bottom: 12px;
+}
+.nav-step-list {
+  list-style: none;
+  padding: 0;
+}
+.nav-step-item {
+  padding: 8px 10px;
+  margin-bottom: 4px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+  border-left: 2px solid transparent;
+}
+.nav-step-item:hover {
+  background: #f6f8fa;
+}
+.nav-step-item.active {
+  background: #ddf4ff;
+  border-left-color: #0969da;
+  font-weight: 500;
+}
+.nav-step-num {
+  color: #0969da;
+  margin-right: 6px;
+  font-weight: 600;
+}
+
+/* Original Documentation */
+.doc-content {
+  background: white;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.doc-section {
+  margin-bottom: 24px;
+  padding: 16px;
+  border-radius: 6px;
+  transition: background 0.2s, box-shadow 0.2s;
+  scroll-margin-top: 20px;
+}
+.doc-section.highlighted {
+  background: #fff8c5;
+  box-shadow: 0 0 0 3px #ffd33d;
+}
+.doc-section.dimmed {
+  opacity: 0.4;
+}
+
+.doc-section-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #24292e;
+  margin-bottom: 12px;
+}
+.doc-section-content {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #24292e;
+}
+.doc-section-content p {
+  margin-bottom: 10px;
+}
+.doc-section-content code {
+  background: #f6f8fa;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12px;
+}
+.code-block {
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 12px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 10px 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+.output-block {
+  background: #24292e;
+  color: #c9d1d9;
+  border-radius: 6px;
+  padding: 12px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+.output-success {
+  color: #7ee787;
+}
+
+/* Transition State */
+.transition-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.transition-overlay.show {
+  display: flex;
+}
+.transition-content {
+  background: white;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  max-width: 400px;
+}
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #f0f0f0;
+  border-top-color: #2da44e;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.transition-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #24292e;
+  margin-bottom: 8px;
+}
+.transition-text {
+  font-size: 14px;
+  color: #586069;
+  line-height: 1.6;
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+  }
+  .doc-header-top {
+    flex-direction: column;
+  }
+  .doc-feedback {
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .doc-title {
+    font-size: 32px;
+  }
+  .right-panel {
+    position: static;
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  
+  <!-- Left Panel -->
+  <div class="left-panel">
+    
+    <!-- Document Header -->
+    <div class="doc-header">
+      <div class="doc-header-top">
+        <div class="doc-header-main">
+          <div class="doc-breadcrumb">
+            <span>Home</span>
+            <span class="breadcrumb-separator">›</span>
+            <span>Documentation</span>
+            <span class="breadcrumb-separator">›</span>
+            <span>AI and ML</span>
+            <span class="breadcrumb-separator">›</span>
+            <span>Gemini Enterprise Agent Platform</span>
+            <span class="breadcrumb-separator">›</span>
+            <span>Models</span>
+          </div>
+          <div class="doc-title">
+            Agent Platform access control with IAM
+          </div>
+        </div>
+        <div class="doc-feedback">
+          <div class="helpful-row">
+            <span>Was this helpful?</span>
+            <span class="helpful-icons" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 11v10H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h3Z"></path>
+                <path d="M7 11l4.4-8a1.6 1.6 0 0 1 3 1.1L13.5 9H20a2 2 0 0 1 2 2.3l-1.2 8A2 2 0 0 1 18.8 21H7V11Z"></path>
+              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 13V3h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-3Z"></path>
+                <path d="M17 13l-4.4 8a1.6 1.6 0 0 1-3-1.1l.9-4.9H4a2 2 0 0 1-2-2.3l1.2-8A2 2 0 0 1 5.2 3H17v10Z"></path>
+              </svg>
+            </span>
+          </div>
+          <button class="feedback-btn">Send feedback</button>
+        </div>
+      </div>
+      <div class="doc-action-row">
+        <div class="doc-action-group">
+          <button class="doc-icon-btn" aria-label="Bookmark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-3.5L6 21V4.5Z"></path>
+            </svg>
+          </button>
+          <button class="doc-icon-btn" aria-label="Bookmark options">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M4.5 6 8 9.5 11.5 6h-7Z"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="doc-action-group">
+          <button class="doc-icon-btn" aria-label="Copy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 8h10v13H8z"></path>
+              <path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1"></path>
+            </svg>
+          </button>
+          <button class="doc-icon-btn" aria-label="Copy options">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M4.5 6 8 9.5 11.5 6h-7Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Context Recognition Banner -->
+    <div class="context-banner">
+      <svg class="context-icon" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm7-3.25v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.75.75 0 0 1 7 8.25v-3.5a.75.75 0 0 1 1.5 0Z"></path>
+      </svg>
+      <div class="context-text">
+        Based on your search <strong>"403 forbidden gemini enterprise endpoint"</strong>, we found a skill that can help you resolve this issue.
+      </div>
+    </div>
+
+    <!-- Skill Card -->
+    <div class="skill-card" id="skillCard">
+      
+      <!-- Skill Header -->
+      <div class="skill-header">
+        <div class="skill-badge">
+          Recommended
+        </div>
+        <div class="skill-title">Fix 403 Forbidden Access Skill</div>
+        <div class="skill-subtitle">
+          Diagnose and resolve permission errors for Gemini Enterprise endpoint calls
+        </div>
+      </div>
+
+      <!-- Skill Body -->
+      <div class="skill-body">
+        
+        <!-- Prerequisites -->
+        <div class="skill-section">
+          <div class="section-title">Pre-requisites</div>
+          <ul class="prereq-list">
+            <li class="prereq-item">You have Owner or IAM Admin role on project recipe-assistant-test-p06</li>
+            <li class="prereq-item">Cloud Shell or gcloud CLI is available</li>
+            <li class="prereq-item">test_endpoint.py script created (from previous task)</li>
+          </ul>
+        </div>
+
+        <!-- Execution Summary (Editable) -->
+        <div class="skill-section">
+          <div class="steps-header">
+            <div class="section-title">What this skill will do</div>
+          </div>
+          <div class="step-list" id="stepList">
+            <div class="step-item" data-step="step1" onclick="selectStep(this, 'step1')">
+              <svg class="step-drag-handle" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M10 13a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm0-4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm-4 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm5-9a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM7 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+              </svg>
+              <div class="step-content">
+                <span class="step-num">Step 1:</span> Identify which identity is calling the endpoint
+              </div>
+              <div class="step-actions">
+                <button class="step-action-btn delete" onclick="deleteStep(event, this)" aria-label="Delete step" title="Delete step">
+                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M6.5 1.75A1.75 1.75 0 0 1 8.25 0h1.5a1.75 1.75 0 0 1 1.75 1.75V2h3a.75.75 0 0 1 0 1.5h-.76l-.638 10.197A2.5 2.5 0 0 1 10.607 16H5.393a2.5 2.5 0 0 1-2.495-2.303L2.26 3.5H1.5a.75.75 0 0 1 0-1.5h3v-.25Zm1.5 0V2h2v-.25a.25.25 0 0 0-.25-.25h-1.5a.25.25 0 0 0-.25.25ZM3.764 3.5l.631 10.103a1 1 0 0 0 .998.897h5.214a1 1 0 0 0 .998-.897L12.236 3.5H3.764Z"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="step-item" data-step="step2" onclick="selectStep(this, 'step2')">
+              <svg class="step-drag-handle" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M10 13a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm0-4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm-4 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm5-9a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM7 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+              </svg>
+              <div class="step-content">
+                <span class="step-num">Step 2:</span> Check current IAM roles on recipe-assistant-test-p06
+              </div>
+              <div class="step-actions">
+                <button class="step-action-btn delete" onclick="deleteStep(event, this)" aria-label="Delete step" title="Delete step">
+                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M6.5 1.75A1.75 1.75 0 0 1 8.25 0h1.5a1.75 1.75 0 0 1 1.75 1.75V2h3a.75.75 0 0 1 0 1.5h-.76l-.638 10.197A2.5 2.5 0 0 1 10.607 16H5.393a2.5 2.5 0 0 1-2.495-2.303L2.26 3.5H1.5a.75.75 0 0 1 0-1.5h3v-.25Zm1.5 0V2h2v-.25a.25.25 0 0 0-.25-.25h-1.5a.25.25 0 0 0-.25.25ZM3.764 3.5l.631 10.103a1 1 0 0 0 .998.897h5.214a1 1 0 0 0 .998-.897L12.236 3.5H3.764Z"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="step-item" data-step="step3" onclick="selectStep(this, 'step3')">
+              <svg class="step-drag-handle" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M10 13a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm0-4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm-4 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm5-9a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM7 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+              </svg>
+              <div class="step-content">
+                <span class="step-num">Step 3:</span> Grant Vertex AI User role to the identity
+              </div>
+              <div class="step-actions">
+                <button class="step-action-btn delete" onclick="deleteStep(event, this)" aria-label="Delete step" title="Delete step">
+                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M6.5 1.75A1.75 1.75 0 0 1 8.25 0h1.5a1.75 1.75 0 0 1 1.75 1.75V2h3a.75.75 0 0 1 0 1.5h-.76l-.638 10.197A2.5 2.5 0 0 1 10.607 16H5.393a2.5 2.5 0 0 1-2.495-2.303L2.26 3.5H1.5a.75.75 0 0 1 0-1.5h3v-.25Zm1.5 0V2h2v-.25a.25.25 0 0 0-.25-.25h-1.5a.25.25 0 0 0-.25.25ZM3.764 3.5l.631 10.103a1 1 0 0 0 .998.897h5.214a1 1 0 0 0 .998-.897L12.236 3.5H3.764Z"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="step-item" data-step="step4" onclick="selectStep(this, 'step4')">
+              <svg class="step-drag-handle" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M10 13a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm0-4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm-4 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm5-9a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM7 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+              </svg>
+              <div class="step-content">
+                <span class="step-num">Step 4:</span> Re-run test_endpoint.py to verify access
+              </div>
+              <div class="step-actions">
+                <button class="step-action-btn delete" onclick="deleteStep(event, this)" aria-label="Delete step" title="Delete step">
+                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M6.5 1.75A1.75 1.75 0 0 1 8.25 0h1.5a1.75 1.75 0 0 1 1.75 1.75V2h3a.75.75 0 0 1 0 1.5h-.76l-.638 10.197A2.5 2.5 0 0 1 10.607 16H5.393a2.5 2.5 0 0 1-2.495-2.303L2.26 3.5H1.5a.75.75 0 0 1 0-1.5h3v-.25Zm1.5 0V2h2v-.25a.25.25 0 0 0-.25-.25h-1.5a.25.25 0 0 0-.25.25ZM3.764 3.5l.631 10.103a1 1 0 0 0 .998.897h5.214a1 1 0 0 0 .998-.897L12.236 3.5H3.764Z"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <button class="add-step-btn" id="addStepBtn" onclick="addStep()">+ Add another step</button>
+        </div>
+
+        <!-- Skill.md Preview -->
+        <div class="skill-section">
+          <div class="section-title">Skill Details (Skill.md)</div>
+          <div class="skill-md-preview">
+            <strong>Goal:</strong> Fix 403 permission error on Gemini Enterprise endpoint<br>
+            <strong>Context:</strong> When <code>aiplatform.endpoints.predict</code> permission is denied<br>
+            <strong>Project:</strong> recipe-assistant-test-p06<br><br>
+            <strong>Automated actions:</strong>
+            <ul>
+              <li>Detect active service account or user identity</li>
+              <li>Query IAM policy for existing roles</li>
+              <li>Generate gcloud command or Console steps</li>
+            </ul>
+            <strong>Manual confirmations:</strong>
+            <ul>
+              <li>User confirms which identity to grant permissions to</li>
+              <li>User executes role binding (CLI or Console)</li>
+              <li>User runs: <code>python3 test_endpoint.py</code> to verify fix</li>
+              <li>Expected output: "Endpoint access successful!"</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Audit: Pre-filled Parameters -->
+        <div class="skill-section">
+          <div class="audit-section collapsed">
+            <button class="audit-header audit-toggle-btn" onclick="toggleAuditSection(this)" aria-expanded="false">
+              <span class="audit-toggle-label">
+                <svg class="audit-icon" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path>
+                </svg>
+                <span class="audit-title">Audit: Pre-filled Parameters</span>
+              </span>
+              <svg class="audit-chevron" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M3.22 5.72a.75.75 0 0 1 1.06 0L8 9.44l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L3.22 6.78a.75.75 0 0 1 0-1.06Z"></path>
+              </svg>
+            </button>
+            
+            <div class="audit-content">
+              <div class="audit-description">
+                Before execution, verify these auto-detected values to ensure zero-input accuracy.
+              </div>
+              
+              <div class="audit-params">
+              
+              <!-- Parameter 1: Project ID -->
+              <div class="param-item" id="param1">
+                <div class="param-header">
+                  <span class="param-label">Project ID</span>
+                  <span class="param-status">
+                    <svg class="param-status-icon" viewBox="0 0 16 16" fill="currentColor">
+                      <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path>
+                    </svg>
+                    Auto-detected
+                  </span>
+                </div>
+                <div class="param-content">
+                  <div class="param-value" id="param1Value" contenteditable="false">recipe-assistant-test-p06</div>
+                  <button class="param-edit-btn" onclick="editParam('param1')">Edit</button>
+                </div>
+                <div class="param-actions">
+                  <button class="param-action-btn save" onclick="saveParam('param1')">Save</button>
+                  <button class="param-action-btn cancel" onclick="cancelEdit('param1')">Cancel</button>
+                </div>
+              </div>
+              
+              <!-- Parameter 2: Endpoint Resource -->
+              <div class="param-item" id="param2">
+                <div class="param-header">
+                  <span class="param-label">Endpoint Resource</span>
+                  <span class="param-status">
+                    <svg class="param-status-icon" viewBox="0 0 16 16" fill="currentColor">
+                      <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path>
+                    </svg>
+                    Auto-detected
+                  </span>
+                </div>
+                <div class="param-content">
+                  <div class="param-value" id="param2Value" contenteditable="false">projects/recipe-assistant-test-p06/locations/us-central1/endpoints/123456789</div>
+                  <button class="param-edit-btn" onclick="editParam('param2')">Edit</button>
+                </div>
+                <div class="param-actions">
+                  <button class="param-action-btn save" onclick="saveParam('param2')">Save</button>
+                  <button class="param-action-btn cancel" onclick="cancelEdit('param2')">Cancel</button>
+                </div>
+              </div>
+              
+              <!-- Parameter 3: Caller Identity -->
+              <div class="param-item" id="param3">
+                <div class="param-header">
+                  <span class="param-label">Caller Identity</span>
+                  <span class="param-status">
+                    <svg class="param-status-icon" viewBox="0 0 16 16" fill="currentColor">
+                      <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path>
+                    </svg>
+                    Auto-detected
+                  </span>
+                </div>
+                <div class="param-content">
+                  <div class="param-value" id="param3Value" contenteditable="false">your-service-account@recipe-assistant-test-p06.iam.gserviceaccount.com</div>
+                  <button class="param-edit-btn" onclick="editParam('param3')">Edit</button>
+                </div>
+                <div class="param-actions">
+                  <button class="param-action-btn save" onclick="saveParam('param3')">Save</button>
+                  <button class="param-action-btn cancel" onclick="cancelEdit('param3')">Cancel</button>
+                </div>
+              </div>
+              
+              </div>
+              
+              <div class="audit-help">
+                <svg class="audit-help-icon" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+                </svg>
+                These values were automatically detected from your current context. If incorrect, click "Edit" to modify before execution.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Skill Footer -->
+      <div class="skill-footer">
+        <a class="browse-link" href="skill-library/index.html">
+          Not what you're looking for? Browse other skills →
+        </a>
+        <div class="use-skill-action">
+          <button class="use-skill-btn" onclick="useSkill()">
+            Execute the skill
+          </button>
+          <button class="use-skill-arrow-btn" onclick="useSkill()" aria-label="Execute the skill" title="Execute the skill">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Original Documentation Content -->
+    <div class="doc-content">
+      
+      <div class="doc-section" id="docIntro">
+        <div class="doc-section-title">Overview</div>
+        <div class="doc-section-content">
+          <p>
+            To call Gemini Enterprise endpoints, the caller's identity must have the appropriate IAM permissions. 
+            This document explains the required roles and how to grant them.
+          </p>
+          <p>
+            Common errors like <code>403 Forbidden</code> indicate that authentication succeeded but the identity 
+            lacks authorization to perform the requested action.
+          </p>
+        </div>
+      </div>
+
+      <div class="doc-section" id="docStep1">
+        <div class="doc-section-title">Identifying the Caller Identity</div>
+        <div class="doc-section-content">
+          <p>
+            First, determine which identity is being used to call the endpoint. This could be:
+          </p>
+          <p>
+            • A <strong>service account</strong> (email ending in <code>@...gserviceaccount.com</code>)<br>
+            • A <strong>user account</strong> (your personal Google account)
+          </p>
+          <p>
+            To check the active identity in Cloud Shell or your local environment, run:
+          </p>
+          <div class="code-block">gcloud config get-value account</div>
+        </div>
+      </div>
+
+      <div class="doc-section" id="docStep2">
+        <div class="doc-section-title">Checking Current IAM Roles</div>
+        <div class="doc-section-content">
+          <p>
+            Once you know the identity, verify which IAM roles it currently has on the project.
+          </p>
+          <p>
+            For project <strong>recipe-assistant-test-p06</strong>, run:
+          </p>
+          <div class="code-block">gcloud projects get-iam-policy recipe-assistant-test-p06 \
+  --flatten="bindings[].members" \
+  --filter="bindings.members:YOUR_EMAIL" \
+  --format="table(bindings.role)"</div>
+          <p>
+            Look for <code>roles/aiplatform.user</code> in the output. If it's missing, you'll need to grant it.
+          </p>
+        </div>
+      </div>
+
+      <div class="doc-section" id="docStep3">
+        <div class="doc-section-title">Granting Vertex AI User Role</div>
+        <div class="doc-section-content">
+          <p>
+            The <code>roles/aiplatform.user</code> role includes the <code>aiplatform.endpoints.predict</code> permission 
+            required to call Gemini Enterprise endpoints.
+          </p>
+          <p>
+            <strong>Using gcloud CLI:</strong>
+          </p>
+          <div class="code-block">gcloud projects add-iam-policy-binding recipe-assistant-test-p06 \
+  --member="serviceAccount:YOUR_SA@recipe-assistant-test-p06.iam.gserviceaccount.com" \
+  --role="roles/aiplatform.user"</div>
+          <p>
+            <strong>Using Cloud Console:</strong><br>
+            Navigate to <strong>IAM & Admin → IAM</strong> → Find the member → Click pencil icon → 
+            Add role → Select <strong>"Vertex AI User"</strong> → Save
+          </p>
+        </div>
+      </div>
+
+      <div class="doc-section" id="docStep4">
+        <div class="doc-section-title">Verifying Access</div>
+        <div class="doc-section-content">
+          <p>
+            After granting the role, test that the endpoint is now accessible. IAM changes typically 
+            propagate within 60 seconds.
+          </p>
+          <p>
+            Re-run the test script:
+          </p>
+          <div class="code-block">python3 test_endpoint.py</div>
+          <p>
+            <strong>Expected output:</strong>
+          </p>
+          <div class="output-block">Trying to call endpoint: projects/recipe-assistant-test-p06/locations/us-central1/endpoints/123456789
+<span class="output-success">Endpoint access successful! You now have permission to call the endpoint.</span></div>
+          <p>
+            If the error persists, verify:
+          </p>
+          <p>
+            • The Vertex AI API is enabled on your project<br>
+            • The project ID in your code matches <code>recipe-assistant-test-p06</code><br>
+            • You're using the correct endpoint resource path
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Right Panel - Step Navigator -->
+  <div class="right-panel">
+    <div class="step-navigator">
+      <div class="nav-title">Steps</div>
+      <ul class="nav-step-list" id="navStepList">
+        <li class="nav-step-item" data-nav="step1" onclick="navigateToStep('step1')">
+          <span class="nav-step-num">1</span> Identify caller identity
+        </li>
+        <li class="nav-step-item" data-nav="step2" onclick="navigateToStep('step2')">
+          <span class="nav-step-num">2</span> Check IAM roles
+        </li>
+        <li class="nav-step-item" data-nav="step3" onclick="navigateToStep('step3')">
+          <span class="nav-step-num">3</span> Grant Vertex AI User role
+        </li>
+        <li class="nav-step-item" data-nav="step4" onclick="navigateToStep('step4')">
+          <span class="nav-step-num">4</span> Verify access
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- Transition Overlay -->
+<div class="transition-overlay" id="transitionOverlay">
+  <div class="transition-content">
+    <div class="spinner"></div>
+    <div class="transition-title">Preparing skill execution...</div>
+    <div class="transition-text">
+      Skill "Fix 403 Forbidden Access" has been saved to your profile.<br><br>
+      The skill is now ready to be executed in your chosen environment.
+    </div>
+  </div>
+</div>
+
+<script>
+let currentSelectedStep = null;
+
+// Select step and highlight doc
+function selectStep(element, stepId) {
+  // Update step selection
+  document.querySelectorAll('.step-item').forEach(item => {
+    item.classList.remove('selected');
+  });
+  element.classList.add('selected');
+  
+  // Update navigation
+  updateNavigation(stepId);
+  
+  // Highlight documentation
+  highlightDoc(stepId);
+  
+  currentSelectedStep = stepId;
+}
+
+// Navigate to step from right panel
+function navigateToStep(stepId) {
+  // Update navigation active state
+  updateNavigation(stepId);
+  
+  // Highlight documentation and scroll
+  highlightDoc(stepId);
+  
+  // Scroll to doc section
+  const docSection = document.getElementById('doc' + stepId.charAt(0).toUpperCase() + stepId.slice(1));
+  if (docSection) {
+    docSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  
+  currentSelectedStep = stepId;
+}
+
+function updateNavigation(stepId) {
+  document.querySelectorAll('.nav-step-item').forEach(item => {
+    item.classList.remove('active');
+  });
+  const navItem = document.querySelector(`[data-nav="${stepId}"]`);
+  if (navItem) {
+    navItem.classList.add('active');
+  }
+}
+
+function highlightDoc(stepId) {
+  clearHighlight();
+  
+  const sectionMap = {
+    'step1': 'docStep1',
+    'step2': 'docStep2',
+    'step3': 'docStep3',
+    'step4': 'docStep4'
+  };
+  
+  const targetSection = sectionMap[stepId];
+  if (!targetSection) return;
+  
+  document.querySelectorAll('.doc-section').forEach(section => {
+    if (section.id === targetSection) {
+      section.classList.add('highlighted');
+    } else {
+      section.classList.add('dimmed');
+    }
+  });
+}
+
+function clearHighlight() {
+  document.querySelectorAll('.doc-section').forEach(section => {
+    section.classList.remove('highlighted', 'dimmed');
+  });
+}
+
+// Delete step
+function deleteStep(event, button) {
+  event.stopPropagation();
+  const stepItem = button.closest('.step-item');
+  const stepId = stepItem.getAttribute('data-step');
+  
+  if (confirm('Delete this step?')) {
+    stepItem.remove();
+    
+    // Remove from navigation
+    const navItem = document.querySelector(`[data-nav="${stepId}"]`);
+    if (navItem) navItem.remove();
+    
+    // Renumber steps
+    renumberSteps();
+  }
+}
+
+// Add new step
+function addStep() {
+  const stepList = document.getElementById('stepList');
+  const stepCount = stepList.querySelectorAll('.step-item').length + 1;
+  const newStepId = `step${stepCount}`;
+  
+  const newStep = document.createElement('div');
+  newStep.className = 'step-item';
+  newStep.setAttribute('data-step', newStepId);
+  newStep.onclick = function() { selectStep(this, newStepId); };
+  newStep.innerHTML = `
+    <svg class="step-drag-handle" viewBox="0 0 16 16" fill="currentColor">
+      <path d="M10 13a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm0-4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm-4 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm5-9a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM7 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+    </svg>
+    <div class="step-content">
+      <span class="step-num">Step ${stepCount}:</span> New custom step (click to edit)
+    </div>
+    <div class="step-actions">
+      <button class="step-action-btn delete" onclick="deleteStep(event, this)" aria-label="Delete step" title="Delete step">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.5 1.75A1.75 1.75 0 0 1 8.25 0h1.5a1.75 1.75 0 0 1 1.75 1.75V2h3a.75.75 0 0 1 0 1.5h-.76l-.638 10.197A2.5 2.5 0 0 1 10.607 16H5.393a2.5 2.5 0 0 1-2.495-2.303L2.26 3.5H1.5a.75.75 0 0 1 0-1.5h3v-.25Zm1.5 0V2h2v-.25a.25.25 0 0 0-.25-.25h-1.5a.25.25 0 0 0-.25.25ZM3.764 3.5l.631 10.103a1 1 0 0 0 .998.897h5.214a1 1 0 0 0 .998-.897L12.236 3.5H3.764Z"></path>
+        </svg>
+      </button>
+    </div>
+  `;
+  
+  stepList.appendChild(newStep);
+  
+  // Add to navigation
+  const navList = document.getElementById('navStepList');
+  const newNavItem = document.createElement('li');
+  newNavItem.className = 'nav-step-item';
+  newNavItem.setAttribute('data-nav', newStepId);
+  newNavItem.onclick = function() { navigateToStep(newStepId); };
+  newNavItem.innerHTML = `
+    <span class="nav-step-num">${stepCount}</span> New custom step
+  `;
+  navList.appendChild(newNavItem);
+}
+
+// Renumber steps after deletion
+function renumberSteps() {
+  const stepItems = document.querySelectorAll('.step-item');
+  const navItems = document.querySelectorAll('.nav-step-item');
+  
+  stepItems.forEach((item, index) => {
+    const stepNum = item.querySelector('.step-num');
+    if (stepNum) {
+      stepNum.textContent = `Step ${index + 1}:`;
+    }
+  });
+  
+  navItems.forEach((item, index) => {
+    const navNum = item.querySelector('.nav-step-num');
+    if (navNum) {
+      navNum.textContent = index + 1;
+    }
+  });
+}
+
+function useSkill() {
+  document.getElementById('transitionOverlay').classList.add('show');
+  
+  setTimeout(() => {
+    alert('Prototype ends here.\n\nIn production:\n• User profile updated with skill history\n• Custom step order saved\n• Redirect to execution environment (Claude Code, Console, etc.)\n• Skill.md parsed and executed\n\nUpdated features:\n✓ Error block removed\n✓ Editable steps (reorder/delete/add)\n✓ Sticky step navigator (click-based)\n✓ No scroll-away highlight issue');
+    document.getElementById('transitionOverlay').classList.remove('show');
+  }, 3000);
+}
+
+function toggleAuditSection(button) {
+  const auditSection = button.closest('.audit-section');
+  const isCollapsed = auditSection.classList.toggle('collapsed');
+  button.setAttribute('aria-expanded', String(!isCollapsed));
+}
+
+// Audit Section Functions
+let paramOriginalValues = {};
+
+function editParam(paramId) {
+  const paramItem = document.getElementById(paramId);
+  const paramValue = document.getElementById(paramId + 'Value');
+  
+  // Store original value
+  paramOriginalValues[paramId] = paramValue.textContent;
+  
+  // Enable editing
+  paramItem.classList.add('editing');
+  paramValue.classList.add('editable');
+  paramValue.contentEditable = 'true';
+  paramValue.focus();
+  
+  // Select all text
+  const range = document.createRange();
+  range.selectNodeContents(paramValue);
+  const selection = window.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
+}
+
+function saveParam(paramId) {
+  const paramItem = document.getElementById(paramId);
+  const paramValue = document.getElementById(paramId + 'Value');
+  
+  // Disable editing
+  paramItem.classList.remove('editing');
+  paramValue.classList.remove('editable');
+  paramValue.contentEditable = 'false';
+  
+  // Clear stored value
+  delete paramOriginalValues[paramId];
+  
+  console.log(`Saved ${paramId}:`, paramValue.textContent);
+}
+
+function cancelEdit(paramId) {
+  const paramItem = document.getElementById(paramId);
+  const paramValue = document.getElementById(paramId + 'Value');
+  
+  // Restore original value
+  paramValue.textContent = paramOriginalValues[paramId];
+  
+  // Disable editing
+  paramItem.classList.remove('editing');
+  paramValue.classList.remove('editable');
+  paramValue.contentEditable = 'false';
+  
+  // Clear stored value
+  delete paramOriginalValues[paramId];
+}
+
+// Simple drag and drop for reordering
+let draggedItem = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+  const stepList = document.getElementById('stepList');
+  const skillCard = document.getElementById('skillCard');
+  const stepNavigator = document.querySelector('.step-navigator');
+  
+  function updateStepNavigatorVisibility() {
+    if (!skillCard || !stepNavigator) return;
+    const skillBottom = skillCard.getBoundingClientRect().bottom + window.scrollY;
+    const shouldShow = window.scrollY > skillBottom - 20;
+    stepNavigator.classList.toggle('visible', shouldShow);
+  }
+  
+  updateStepNavigatorVisibility();
+  window.addEventListener('scroll', updateStepNavigatorVisibility, { passive: true });
+  window.addEventListener('resize', updateStepNavigatorVisibility);
+  
+  stepList.addEventListener('dragstart', (e) => {
+    draggedItem = e.target.closest('.step-item');
+    e.target.style.opacity = '0.5';
+  });
+  
+  stepList.addEventListener('dragend', (e) => {
+    e.target.style.opacity = '';
+    renumberSteps();
+  });
+  
+  stepList.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    const afterElement = getDragAfterElement(stepList, e.clientY);
+    if (afterElement == null) {
+      stepList.appendChild(draggedItem);
+    } else {
+      stepList.insertBefore(draggedItem, afterElement);
+    }
+  });
+});
+
+function getDragAfterElement(container, y) {
+  const draggableElements = [...container.querySelectorAll('.step-item:not(.dragging)')];
+  
+  return draggableElements.reduce((closest, child) => {
+    const box = child.getBoundingClientRect();
+    const offset = y - box.top - box.height / 2;
+    if (offset < 0 && offset > closest.offset) {
+      return { offset: offset, element: child };
+    } else {
+      return closest;
+    }
+  }, { offset: Number.NEGATIVE_INFINITY }).element;
+}
+
+// Make steps draggable in edit mode
+document.querySelectorAll('.step-item').forEach(item => {
+  item.setAttribute('draggable', 'true');
+});
+</script>
+
+</body>
+</html>
